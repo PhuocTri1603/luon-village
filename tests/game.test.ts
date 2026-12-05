@@ -64,3 +64,17 @@ test('full ten-round game has no secret pre-reveal actions in public state',()=>
   assert.equal(g.standings().length,6);
   assert.equal(g.standings()[0].score,Math.max(...g.scores));
 });
+
+import { storyStats, chooseEnding, relationLabel } from '../src/storyMode';
+test('story endings and reputation derive only from resolved turns',()=>{
+ for(const [a,p,id] of [['C','C','honor'],['D','C','trickster'],['D','D','merchant'],['C','none','wanderer']] as const){
+ const g=new Party(3,()=>.4);
+ for(let r=1;r<=10;r++){g.setPromise(p);g.play(a);if(r<10)g.next();}
+ const before=g.scores.slice(),s=storyStats(g.history);
+ assert.equal(chooseEnding(g.history).id,id);
+ assert.equal(s.rounds,10);assert.equal(s.relations.reduce((n,r)=>n+r.meetings,0),10);
+ assert.equal(s.reputation,p==='none'?0:p===a?10:-10);
+ assert.deepEqual(g.scores,before);
+ }
+ assert.equal(relationLabel(0,0),'Chưa gặp');
+});

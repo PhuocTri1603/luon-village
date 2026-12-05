@@ -5,6 +5,7 @@ import { VillageScene } from './villageScene';
 import { portrait, symbol } from './pixelArt';
 import { villageMap } from './villageMap';
 import { intro, dialogue, hostReaction } from './story';
+import { storyStats, chooseEnding, relationLabel, chapter, endings, loadCollection, saveCollection } from './storyMode';
 import './style.css';
 
 const el=(id:string):HTMLElement=>{
@@ -41,11 +42,16 @@ function begin():void{
   }
   render();
 }
+function collection(ids=loadCollection()):void{
+ el('ending-collection').innerHTML='<b>SỔ KẾT CỤC · '+ids.length+'/'+endings.length+'</b><div class="collection-grid">'+endings.map(e=>'<span>'+ (ids.includes(e.id)?'✓ '+e.title:'? Chưa khám phá')+'</span>').join('')+'</div>';
+}
 function render():void{
   const p=party;if(!p)return;
   const round=p.round;
   const enemy=p.opponent;
   const npc=characters[enemy];
+  const stats=storyStats(p.history);
+  el('story-status').innerHTML='<b>'+chapter(round)+'</b><p>Danh tiếng: '+stats.reputation+' · Giữ lời: '+stats.kept+' · Thất hứa: '+stats.broken+'</p><div class="relation-grid">'+stats.relations.map(r=>'<span>'+characters[r.seat].name+': '+relationLabel(r.score,r.meetings)+'</span>').join('')+'</div>';
   el('round-tag').textContent='CANH '+(round<=5?'ĐẦU':'SAU')+' · LƯỢT '+Math.min(round,10)+'/10';
   el('time-tag').textContent='THỜI VẬN H = '+p.h;
   if(scene){scene.setOpponent(enemy);if(!p.outcome)scene.clearReactions();}
@@ -111,6 +117,10 @@ function ending():void{
     '“Được! Ngươi mới chính là người biết xoay chuyển thời cuộc!” — Bá Hộ Lộc':
     '“Có thắng, có thua. Còn chữ tín hay không, tự các ngươi biết.” — Bá Hộ Lộc';
   el('final-board').innerHTML=standings.map(r=>'<div class="final-row '+(r.seat===0?'self':'')+'"><b>HẠNG '+r.rank+'</b><span>'+r.name+'</span><strong>'+r.score+' đồng</strong></div>').join('');
+  const epilogue=chooseEnding(p.history),stats=storyStats(p.history);
+  const ids=saveCollection(epilogue.id);
+  el('story-ending').innerHTML='<div class="eyebrow">KẾT CỤC CỦA MÈO MUN</div><h2>'+epilogue.title+'</h2><p>'+epilogue.line+'</p><p>Giữ lời '+stats.kept+' · Thất hứa '+stats.broken+' · Giữ tín '+stats.cooperated+'/10</p><p>Đã khám phá '+ids.length+'/'+endings.length+' kết cục.</p>';
+  collection(ids);
   scene?.clearReactions();
   show('ending');
 }
@@ -138,4 +148,5 @@ document.addEventListener('click',ev=>{
 el('village-map').innerHTML=villageMap();
 el('host-portrait').innerHTML=portrait(6);
 renderIntro();
+collection();
 show('story');

@@ -28,3 +28,6 @@ Witty Vietnamese conversations about promises, reputation, greed and bargaining.
 
 ## Sprint 3 implementation
 Three opening beats: Mèo Mun receives the invitation, Bá Hộ Lộc explains the stakes, Cáo Chín welcomes the guest. Dialogue recalls the actual previous encounter and acknowledges the human's public promise without revealing hidden bot actions. Host comments after reveal. Full branching story mode remains Sprint 5.
+
+## Sprint 5 rules
+Reputation = kept explicit promises minus broken explicit promises; no promise is neutral. Relationship per encounter: C +1/D -1, explicit kept +1/broken -1, mutual C +1. Friendly >=3, wary <0, otherwise social; unseen separate. Ending priority: Lươn vương >=4 broken; Người giữ chữ tín >=7 C and >=5 kept and <=1 broken; Thương nhân sòng phẳng >=5 kept and <=1 broken; otherwise Kẻ đi tìm vận may. These are narrative labels only. Collection stored locally in browser; no account or cross-device sync.
