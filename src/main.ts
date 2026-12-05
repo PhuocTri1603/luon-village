@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import { Party, characters } from './party';
 import { type Action, type PromiseAction } from './economy';
 import { VillageScene } from './villageScene';
+import { portrait, symbol } from './pixelArt';
+import { villageMap } from './villageMap';
 import './style.css';
 
 const el=(id:string):HTMLElement=>{
@@ -10,7 +12,7 @@ const el=(id:string):HTMLElement=>{
   return result;
 };
 const LABEL: Record<Action,string>={C:'GIỮ CHỮ TÍN',D:'LẬT KÈO'};
-const compact=(action:Action)=>action==='C'?'🤝':'🐍';
+const compact=(action:Action)=>symbol(action);
 const pair=(a:number,b:number):string=>'<strong>'+a+'</strong><span class="slash"> / </span>'+b;
 let party:Party|null=null;
 let scene:VillageScene|null=null;
@@ -56,12 +58,12 @@ function render():void{
   const npc=characters[enemy];
   el('round-tag').textContent='CANH '+(round<=5?'ĐẦU':'SAU')+' · LƯỢT '+Math.min(round,10)+'/10';
   el('time-tag').textContent='THỜI VẬN H = '+p.h;
-  if(scene)scene.setOpponent(enemy);
+  if(scene){scene.setOpponent(enemy);for(let i=0;i<6;i++)scene.setMood(i,'idle');}
   el('scores').innerHTML=p.standings().map(r=>'<div class="score '+(r.seat===0?'self':'')+'"><span class="rank">'+r.rank+'</span><span>'+r.name+'</span><strong>'+r.score+' đ</strong></div>').join('');
   el('scene-meta').innerHTML='<div class="eyebrow">ĐỐI THỦ LƯỢT '+Math.min(round,10)+'</div>'+
-    '<h2>'+npc.name+'</h2><div class="role">'+npc.role+'</div>';
+    '<div class="npc-heading">'+portrait(enemy)+'<div><h2>'+npc.name+'</h2><div class="role">'+npc.role+'</div></div></div>';
   const m=p.payoffMatrix;
-  el('matrix-ui').innerHTML='<div class="matrix-title">📜 BẢNG LỢI TỨC — H = '+p.h+'</div>'+
+  el('matrix-ui').innerHTML='<div class="matrix-title">'+symbol('scroll')+' BẢNG LỢI TỨC — H = '+p.h+'</div>'+
     '<div class="matrix-hint">Mỗi ô: <b>BẠN / ĐỐI THỦ</b> · tính bằng đồng</div>'+
     '<table class="payoff"><thead><tr><th>Bạn ↓ / Họ →</th><th>GIỮ TÍN</th><th>LẬT KÈO</th></tr></thead><tbody>'+
     '<tr><th class="trust-head">GIỮ TÍN</th><td>'+pair(...m.CC)+'</td><td>'+pair(...m.CD)+'</td></tr>'+
@@ -70,17 +72,17 @@ function render():void{
   const result=p.outcome;
   if(!result){
     el('negotiation').innerHTML='<div class="dialogue"><span class="speaker">'+npc.name+':</span><p>“'+eventFor(npc.name,round)+'”</p></div>'+
-      '<div class="promise-banner"><span>HỌ HỨA</span><b>'+ (p.botPromise==='C'?'🤝 Giữ chữ tín':'🐍 Lật kèo')+'</b></div>';
+      '<div class="promise-banner"><span>HỌ HỨA</span><b>'+ (p.botPromise==='C'?symbol('C')+' Giữ chữ tín':symbol('D')+' Lật kèo')+'</b></div>';
     if(p.promised===null){
       el('controls').innerHTML='<div class="step-heading">I · NÓI MỘT LỜI TRƯỚC KHI CHỌN</div>'+
-        '<div class="button-stack"><button data-do="promiseC" class="green">🤝 Tôi sẽ giữ chữ tín</button>'+
-        '<button data-do="promiseD" class="red">🐍 Tôi sẽ lật kèo</button>'+
-        '<button data-do="promiseNone" class="neutral">🤐 Không hứa trước</button></div>';
+        '<div class="button-stack"><button data-do="promiseC" class="green">'+symbol('C')+' Tôi sẽ giữ chữ tín</button>'+
+        '<button data-do="promiseD" class="red">'+symbol('D')+' Tôi sẽ lật kèo</button>'+
+        '<button data-do="promiseNone" class="neutral">'+symbol('none')+' Không hứa trước</button></div>';
     }else{
       el('controls').innerHTML='<div class="step-heading">II · CHỌN LÁ BÀI BÍ MẬT</div>'+
         '<p class="small">Lời bạn đã nói: '+(p.promised==='none'?'Không hứa':LABEL[p.promised])+'</p>'+
-        '<div class="action-grid"><button data-do="playC" class="action green"><b>🤝</b>GIỮ CHỮ TÍN</button>'+
-        '<button data-do="playD" class="action red"><b>🐍</b>LẬT KÈO</button></div>'+
+        '<div class="action-grid"><button data-do="playC" class="action green"><b>'+symbol('C')+'</b>GIỮ CHỮ TÍN</button>'+
+        '<button data-do="playD" class="action red"><b>'+symbol('D')+'</b>LẬT KÈO</button></div>'+
         '<p class="small">Hành động đối thủ chỉ được lật mở khi tất cả đã chốt.</p>';
     }
     el('reveal').innerHTML='';
@@ -91,6 +93,8 @@ function render():void{
     const myPoints=own.points[i],enemyPoints=own.points[1-i];
     const kept=p.promised!=='none'&&p.promised===ownAction;
     const theyKept=p.botPromise===theirs;
+    scene?.setMood(0,ownAction===theirs?'happy':ownAction==='C'?'surprised':'happy');
+    scene?.setMood(enemy,ownAction===theirs?'idle':theirs==='C'?'angry':'happy');
     el('negotiation').innerHTML='<div class="dialogue"><span class="speaker">BÁ HỘ LỘC:</span><p>“Đã lật bài! Lời nói thì hay, làm mới biết.”</p></div>';
     el('controls').innerHTML='';
     el('reveal').innerHTML='<div class="step-heading">✦ KẾT QUẢ LƯỢT '+result.round+'</div>'+
@@ -138,4 +142,6 @@ document.addEventListener('click',ev=>{
     console.error('Game command rejected:',error);
   }
 });
+el('village-map').innerHTML=villageMap();
+el('host-portrait').innerHTML=portrait(6);
 show('story');

@@ -3,7 +3,7 @@
 | Sprint | Scope | Gate |
 |---|---|---|
 | 1 | Independent repo; public payoff; 10-round solo game; approved 5 bot policies; procedurally drawn 8-bit scene; basic story; build/test/deploy | **Accepted — 2026-12-05** |
-| 2 | Original sprites, animation, improved village pixel art | Pending |
+| 2 | Original sprites, animation, improved village pixel art | Implemented; CI and live acceptance pending |
 | 3 | Dialogue depth, introductory story scenes | Pending |
 | 4 | Reveal effects, reactions, celebration art | Pending |
 | 5 | Story Mode and replay endings | Pending |
@@ -17,3 +17,5 @@ Sprint 1 design reference: trust-game approved Party 5.1 strategies and economy;
 
 ## Sprint 1 acceptance — 2026-12-05
 User explicitly accepted Sprint 1 after live gameplay testing. CI run 47504402281 passed; Pages deployment run 47504672572 succeeded for commit 8ffddeafb5369f88290f66d94a4713dc83ac1eb7. Next: Sprint 2 art and village design. No gameplay changes authorized by this acceptance.
+
+Sprint 2: original vector pixel-grid sprites and icons, village illustration, NPC portraits and reveal expressions. No economic engine changes. Map is an illustrated intro, not a navigable world. Further animation and polish remain possible.

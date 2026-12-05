@@ -1,12 +1,12 @@
 import Phaser from 'phaser';
+import { sprite, type Mood } from './pixelArt';
 
-const S = 5;
-const COLORS = [0x475962,0xe7dbc7,0x78aa6b,0xda8b52,0xa2774c,0xded8be];
-const COATS = [0x415c73,0xa14d4a,0x506a66,0x83472f,0x5b3b2c,0x293a3e];
-const SEATS: Array<[number,number]> = [[480,392],[165,287],[300,159],[650,159],[796,287],[660,399]];
+const SEATS: Array<[number,number]> = [[480,422],[165,287],[300,159],[650,159],[796,287],[690,422]];
 
 export class VillageScene extends Phaser.Scene {
   private selected=5;
+  private guests: Phaser.GameObjects.Image[]=[];
+  private moods: Mood[]=Array(6).fill('idle');
   private focus?:Phaser.GameObjects.Graphics;
   private marker?:Phaser.GameObjects.Text;
   constructor(){super({key:'VillageScene'});}
@@ -69,35 +69,31 @@ export class VillageScene extends Phaser.Scene {
     this.add.text(480,40,'TIỆC NHÀ PHÚ HỘ',{fontFamily:'monospace',fontSize:'22px',color:'#f2ce7f',fontStyle:'bold'}).setOrigin(.5);
   }
   private makeCharacter(i:number,x:number,y:number):void{
-    const g=this.add.graphics({x,y});
-    const color=COLORS[i],coat=COATS[i];
-    const pix=(px:number,py:number,w:number,h:number,c:number)=>{
-      g.fillStyle(c).fillRect(px*S,py*S,w*S,h*S);
-    };
-    // Pixel-scale character at a local origin, approx 90x120 screen pixels.
-    pix(-8,4,16,11,coat);
-    pix(-6,15,5,4,0x342d2a);pix(1,15,5,4,0x342d2a);
-    pix(-7,-10,14,13,color);
-    if(i===1){pix(-6,-19,4,12,color);pix(2,-19,4,12,color);}
-    else if(i===2){pix(-9,-8,4,5,color);pix(5,-8,4,5,color);}
-    else if(i===3){pix(-9,-14,5,6,color);pix(4,-14,5,6,color);}
-    else {pix(-8,-14,5,6,color);pix(3,-14,5,6,color);}
-    if(i===5){pix(-7,-3,5,5,0x222929);pix(2,-3,5,5,0x222929);}
-    if(i===0){pix(-8,-7,16,8,0x384349);}
-    pix(-4,-5,2,2,0x1a2522);pix(2,-5,2,2,0x1a2522);
-    pix(-1,0,2,1,i===3?0x43372d:0x6b4434);
-    pix(-9,5,4,6,coat);pix(5,5,4,6,coat);
-    if(i===4)pix(-9,-12,18,3,0xa99359);
-    if(i===2)pix(-10,-7,3,3,0xe7d7a4);
-    this.add.text(x,y+96,['MÈO MUN','CÔ THỎ','THẦY ẾCH','CÁO CHÍN','ÔNG GẤU','CHÚ TRÚC'][i],
+    for(const mood of ['idle','happy','angry','surprised'] as const){
+      const key='guest-'+i+'-'+mood;
+      this.textures.addBase64(key,'data:image/svg+xml;base64,'+btoa(sprite(i,mood)));
+    }
+    const g=this.add.image(x,y,'__MISSING').setDisplaySize(104,104);
+    this.guests[i]=g;
+    const key='guest-'+i+'-idle';
+    const apply=()=>{if(g.active)g.setTexture('guest-'+i+'-'+this.moods[i]).setDisplaySize(104,104);};
+    if(this.textures.exists(key))apply();else this.textures.once('addtexture-'+key,apply);
+    this.add.text(x,y+58,['MÈO MUN','CÔ THỎ','THẦY ẾCH','CÁO CHÍN','ÔNG GẤU','CHÚ TRÚC'][i],
       {fontFamily:'monospace',fontSize:'15px',color:'#f8e8bf',backgroundColor:'#223226',padding:{x:8,y:5}}).setOrigin(.5);
-    this.tweens.add({targets:g,y:y-3,duration:850+i*97,ease:'Sine.easeInOut',yoyo:true,repeat:-1});
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      this.tweens.add({targets:g,y:y-3,duration:850+i*97,yoyo:true,repeat:-1});
+  }
+  setMood(seat:number,mood:Mood):void{
+    this.moods[seat]=mood;
+    const key='guest-'+seat+'-'+mood;
+    const g=this.guests[seat];
+    if(g&&this.textures.exists(key))g.setTexture(key).setDisplaySize(104,104);
   }
   setOpponent(seat:number):void{
     this.selected=seat;
     if(!this.focus||!this.marker)return;
     const [x,y]=SEATS[seat];
-    this.focus.clear().lineStyle(5,0xf7d482,1).strokeRect(x-56,y-112,112,201);
-    this.marker.setPosition(x,y-131);
+    this.focus.clear().lineStyle(5,0xf7d482,1).strokeRect(x-57,y-57,114,135);
+    this.marker.setPosition(x,y-70);
   }
 }
