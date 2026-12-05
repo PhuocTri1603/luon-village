@@ -8,7 +8,7 @@
 | 3 | Dialogue depth, introductory story scenes | **Accepted — 2026-12-05** |
 | 4 | Reveal effects, reactions, celebration art | **Accepted — 2026-12-05** |
 | 5 | Story Mode and replay endings | **Accepted — excellent — 2026-12-05** |
-| 6 | Reuse Trust Garden FastAPI/WebSocket for multiplayer | Initial implementation; hosting and integration pending |
+| 6 | Reuse Trust Garden FastAPI/WebSocket for multiplayer | Deferred by user; initial code retained |
 | 7 | Sound and UX polish | Pending |
 | 8 | Alpha release and playtesting | Pending |
 
@@ -54,3 +54,6 @@ User explicitly accepted Sprint 5 with excellent evaluation. Deploy Làng Lươn
 
 ## Sprint 6 initial implementation
 Copied Trust Garden party backend into independent service; added chat and mandatory promise. Separate online lobby and result UI, configurable API URL, Render blueprint. Solo baseline preserved. Online Phaser effects and narrative parity, hosting and multi-device acceptance remain pending.
+
+## Solo-first release decision
+User requested completing the single-player game before multiplayer. Hide online entry, retain backend and online code for future work. Sprint 6 is deferred, not accepted. Proceed with Sprint 7 solo sound/UX and Sprint 8 solo release/playtesting. No backend hosting required for solo release.
