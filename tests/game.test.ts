@@ -78,3 +78,21 @@ test('story endings and reputation derive only from resolved turns',()=>{
  }
  assert.equal(relationLabel(0,0),'Chưa gặp');
 });
+
+test('release regression: 600 complete matches across all H and deterministic seeds',()=>{
+ for(let h=1;h<=6;h++)for(let seed=1;seed<=100;seed++){
+ let x=seed;const draw=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;};
+ const g=new Party(h,draw);
+ for(let r=1;r<=10;r++){
+ const p=(['C','D','none'] as const)[Math.floor(draw()*3)];
+ g.setPromise(p);const t=g.play(draw()<.5?'C':'D');
+ assert.equal(t.round,r);assert.equal(new Set(t.matches.flatMap(m=>m.seats)).size,6);
+ for(const m of t.matches)assert.deepEqual(m.points,payoff(...m.actions,h));
+ if(r<10)g.next();
+ }
+ assert.ok(g.finished);assert.equal(g.history.length,10);assert.deepEqual(g.scores,totals(g.history));
+ for(const row of g.standings())assert.equal(row.rank,1+g.scores.filter(s=>s>row.score).length);
+ assert.equal(storyStats(g.history).rounds,10);assert.throws(()=>g.next());assert.throws(()=>g.play('C'));
+ const fresh=new Party(h,draw);assert.deepEqual(fresh.scores,[0,0,0,0,0,0]);assert.equal(fresh.round,1);
+ }
+});

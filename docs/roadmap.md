@@ -9,8 +9,8 @@
 | 4 | Reveal effects, reactions, celebration art | **Accepted — 2026-12-05** |
 | 5 | Story Mode and replay endings | **Accepted — excellent — 2026-12-05** |
 | 6 | Reuse Trust Garden FastAPI/WebSocket for multiplayer | Deferred by user; initial code retained |
-| 7 | Sound and UX polish | Implemented; CI and acceptance pending |
-| 8 | Alpha release and playtesting | Pending |
+| 7 | Sound and UX polish | **Accepted — 2026-12-05** |
+| 8 | Alpha release and playtesting | Release candidate; CI and browser acceptance pending |
 
 Canonical files only; revise the existing document and use Git history for versions.
 
@@ -60,3 +60,9 @@ User requested completing the single-player game before multiplayer. Hide online
 
 ## Sprint 7 — solo sound and UX
 Original procedural pentatonic-inspired music and click/reveal/coin/win/loss cues via Web Audio, opt-in audio and persistent volume, pause on hidden tab, tutorial and mobile decision-first ordering, focus outlines. Deferred online initializer disabled. No economy, bot, narrative or scene changes. CI and browser audio/mobile acceptance pending.
+
+## Sprint 7 acceptance — 2026-12-05
+User accepted Sprint 7. Game CI 47515275699 and Pages 47515275705 succeeded at 9d2ecc1.
+
+## Sprint 8 — solo release candidate
+Alpha 0.8: release documentation, return-to-menu from ending, expanded regression checks across all H and deterministic seeds. No gameplay changes. Multiplayer deferred. Release gate: CI, Pages and manual browser playtesting; see docs/release-checklist.md.

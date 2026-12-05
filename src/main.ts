@@ -134,6 +134,7 @@ document.addEventListener('click',ev=>{
     void audio.unlock();
     if(cmd!=='playC'&&cmd!=='playD'&&cmd!=='ending')audio.cue('click');
     if(cmd==='introNext'){introIndex=Math.min(introIndex+1,intro.length-1);renderIntro();return;}
+    if(cmd==='menu'){party=null;introIndex=0;renderIntro();collection();show('story');return;}
     if(cmd==='start'||cmd==='replay'){begin();return;}
     if(!party)return;
     if(cmd==='promiseC'||cmd==='promiseD'||cmd==='promiseNone'){
