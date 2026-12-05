@@ -22,3 +22,6 @@ Sprint 2: original vector pixel-grid sprites and icons, village illustration, NP
 
 ## Sprint 2 rendering verification — 2026-12-05
 User confirmed the black guest sprite rendering defect is fixed in the deployed browser game. Rendering fix fd47b67; deployment workflow fix 152d091; CI 47505809714 and Pages run 47505809713 succeeded. This confirms the reported visual defect is resolved; full Sprint 2 acceptance is not separately recorded yet.
+
+## Sprint 2.1 — Procedural art upgrade
+User approved code-only original pixel art, no PNG assets. First pass: 64×64 layered character pixels, individual props, shaded palettes, expressions, roof and courtyard detailing. No game rule changes. CI and visual acceptance pending; multi-frame animation and full concept fidelity not yet achieved.

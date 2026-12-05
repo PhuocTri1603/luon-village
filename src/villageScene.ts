@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { sprite, type Mood } from './pixelArt';
+import { pixels, GRID, type Mood } from './pixelArt';
 
 const SEATS: Array<[number,number]> = [[480,422],[165,287],[300,159],[650,159],[796,287],[690,422]];
 
@@ -61,6 +61,24 @@ export class VillageScene extends Phaser.Scene {
       g.fillStyle(0xf7e3a6).fillRect(x+11,187,8,15);
       g.fillStyle(0x9d392d).fillRect(x+10,213,10,18);
     }
+    // Fine-grained roof tiles, timber highlights and stone courtyard.
+    for(let row=0;row<4;row++)for(let col=0;col<49;col++){
+      const x=88+col*16+(row%2)*4,y=108+row*11;
+      g.fillStyle(0x713c30).fillRect(x,y,14,10);
+      g.fillStyle(0xb76a43).fillRect(x+2,y,10,6);
+      g.fillStyle(0xd08b52).fillRect(x+2,y,2,5);
+    }
+    for(let y=310;y<530;y+=24)for(let x=0;x<960;x+=48){
+      const xx=x+(Math.floor(y/24)%2)*24;
+      if(xx>255&&xx<700&&y<440)continue;
+      g.fillStyle(0x354b3c).fillRect(xx,y,45,2);
+      g.fillStyle(0x66705a).fillRect(xx+2,y+2,42,2);
+    }
+    for(const x of [197,748]){
+      g.fillStyle(0xeeb35f,.08).fillCircle(x+15,194,65);
+      g.fillStyle(0xeeb35f,.12).fillCircle(x+15,194,43);
+      for(let j=0;j<4;j++)g.fillStyle(0xa44c32).fillRect(x+5+j*6,179,2,26);
+    }
     // Distinct silhouettes for the six animal guests.
     for(let i=0;i<6;i++)this.makeCharacter(i,SEATS[i][0],SEATS[i][1]);
     this.focus=this.add.graphics();
@@ -83,11 +101,9 @@ export class VillageScene extends Phaser.Scene {
     g.clear();
     // Render the same pixel rectangles as the HTML portrait synchronously.
     // No SVG image decoding, asynchronous texture events or placeholder texture.
-    const svg=sprite(seat,this.moods[seat]);
-    const scale=3.25;
-    for(const m of svg.matchAll(/<rect x="(-?\d+)" y="(-?\d+)" width="(\d+)" height="(\d+)" fill="#([0-9a-fA-F]{6})"\/>/g)){
-      const [,x,y,w,h,color]=m;
-      g.fillStyle(parseInt(color,16),1).fillRect((Number(x)-16)*scale,(Number(y)-16)*scale,Number(w)*scale,Number(h)*scale);
+    const scale=104/GRID;
+    for(const {x,y,w,h,color} of pixels(seat,this.moods[seat])){
+      g.fillStyle(parseInt(color.slice(1),16),1).fillRect((x-GRID/2)*scale,(y-GRID/2)*scale,w*scale,h*scale);
     }
   }
   setMood(seat:number,mood:Mood):void{
