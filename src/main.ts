@@ -87,9 +87,9 @@ function render():void{
     el('negotiation').innerHTML='<div class="dialogue"><span class="speaker">BÁ HỘ LỘC:</span><p>“'+hostReaction(ownAction,theirs)+'”</p></div>';
     el('controls').innerHTML='';
     el('reveal').innerHTML='<div class="step-heading">✦ KẾT QUẢ LƯỢT '+result.round+'</div>'+
-      '<div class="reveal-grid"><div><small>BẠN</small><b>'+compact(ownAction)+' '+LABEL[ownAction]+'</b><strong>+'+myPoints+' đồng</strong>'+
+      '<div class="reveal-grid reveal-animated"><div class="'+(ownAction==='C'?'card-trust':'card-betray')+'"><small>BẠN</small><b>'+compact(ownAction)+' '+LABEL[ownAction]+'</b><strong>+'+myPoints+' đồng</strong>'+
       '<span>'+(p.promised==='none'?'Không hứa':kept?'Giữ lời':'Thất hứa')+'</span></div>'+
-      '<div><small>'+npc.name.toUpperCase()+'</small><b>'+compact(theirs)+' '+LABEL[theirs]+'</b><strong>+'+enemyPoints+' đồng</strong>'+
+      '<div class="'+(theirs==='C'?'card-trust':'card-betray')+'"><small>'+npc.name.toUpperCase()+'</small><b>'+compact(theirs)+' '+LABEL[theirs]+'</b><strong>+'+enemyPoints+' đồng</strong>'+
       '<span>'+(theyKept?'Giữ lời':'Thất hứa')+'</span></div></div>'+
       '<button class="gold-button" data-do="'+(p.finished?'ending':'next')+'">'+(p.finished?'XEM KẾT CUỘC →':'SANG LƯỢT TIẾP →')+'</button>';
   }
@@ -104,8 +104,10 @@ function ending():void{
   const p=party;if(!p||!p.finished)return;
   const standings=p.standings();
   const mine=standings.find(r=>r.seat===0)!;
-  el('ending-title').textContent=mine.rank===1?'NGƯỜI THỪA KẾ':'MÂM TIỆC HẠ MÀN';
-  el('ending-voice').textContent=mine.rank===1?
+  const winners=standings.filter(r=>r.rank===1);
+  el('ending-title').textContent=winners.length>1?'ĐỒNG HẠNG NHẤT':mine.rank===1?'NGƯỜI THỪA KẾ':'MÂM TIỆC HẠ MÀN';
+  el('celebration').innerHTML='<div class="festival-sparks" aria-hidden="true">'+Array.from({length:24},(_,i)=>'<i style="--x:'+((i*37)%100)+'%;--d:'+(i%8)*.13+'s;--c:'+(['#eac46e','#b75b42','#8eb26a'][i%3])+'"></i>').join('')+'</div><div class="winner-caption">✦ '+(winners.length>1?'CÁC VỊ ĐỒNG HẠNG NHẤT':'VINH DANH NGƯỜI THẮNG')+' ✦</div><div class="winner-cast">'+winners.map(w=>'<div>'+portrait(w.seat,'happy')+'<b>'+w.name+'</b><span>'+w.score+' đồng</span></div>').join('')+'</div>';
+  el('ending-voice').textContent=winners.length>1?'“Các ngươi ngang tài ngang sức!” — Bá Hộ Lộc':mine.rank===1?
     '“Được! Ngươi mới chính là người biết xoay chuyển thời cuộc!” — Bá Hộ Lộc':
     '“Có thắng, có thua. Còn chữ tín hay không, tự các ngươi biết.” — Bá Hộ Lộc';
   el('final-board').innerHTML=standings.map(r=>'<div class="final-row '+(r.seat===0?'self':'')+'"><b>HẠNG '+r.rank+'</b><span>'+r.name+'</span><strong>'+r.score+' đồng</strong></div>').join('');

@@ -97,6 +97,24 @@ export class VillageScene extends Phaser.Scene {
       const tail=this.add.graphics().setDepth(20);
       tail.fillStyle(0xf3dfaf).fillTriangle(x+45,y-12,x+35,y-5,x+45,y+1);
       this.reactions.push(score,speech,tail);
+      const card=this.add.graphics().setPosition(x,y-52).setDepth(19);
+      card.fillStyle(0x30251c).fillRect(-13,-16,26,32);
+      card.fillStyle(a==='C'?0x78995b:0xa9503e).fillRect(-11,-14,22,28);
+      card.lineStyle(2,0xe8c87e).strokeRect(-9,-12,18,24);
+      const mark=this.add.text(x,y-52,a==='C'?'✓':'×',{fontFamily:'Arial',fontSize:'20px',color:'#fff0bf'}).setOrigin(.5).setDepth(20);
+      this.reactions.push(card,mark);
+      if(!reduced){
+        card.setScale(.08,1);mark.setAlpha(0);
+        this.tweens.add({targets:card,scaleX:1,duration:260,ease:'Cubic.Out'});
+        this.tweens.add({targets:mark,alpha:1,delay:180,duration:120});
+        for(let j=0;j<5;j++){
+          const coin=this.add.graphics().setPosition(x-38,y+10).setDepth(22);
+          coin.fillStyle(points>0?0xc28a37:0xa9503e).fillRect(-4,-5,8,10);
+          coin.fillStyle(points>0?0xffdc81:0xffb3a0).fillRect(-2,-4,4,8);
+          this.reactions.push(coin);
+          this.tweens.add({targets:coin,x:x-65-j*5,y:y-22-(j%3)*12,alpha:0,delay:240+j*70,duration:650,ease:'Cubic.Out'});
+        }
+      }
       if(!reduced)this.tweens.add({targets:score,y:y-32,duration:550,ease:'Cubic.Out',onComplete:()=>{if(score.active)this.tweens.add({targets:score,alpha:.7,delay:2000,duration:700});}});
     }
   }

@@ -5,8 +5,8 @@
 | 1 | Independent repo; public payoff; 10-round solo game; approved 5 bot policies; procedurally drawn 8-bit scene; basic story; build/test/deploy | **Accepted — 2026-12-05** |
 | 2 | Original sprites, animation, improved village pixel art | Implemented; CI and live acceptance pending |
 | 2.2 | Living Village: layered courtyard, balanced seats, animation, feedback | **Accepted — 2026-12-05** |
-| 3 | Dialogue depth, introductory story scenes | Implemented; CI and acceptance pending |
-| 4 | Reveal effects, reactions, celebration art | Pending |
+| 3 | Dialogue depth, introductory story scenes | **Accepted — 2026-12-05** |
+| 4 | Reveal effects, reactions, celebration art | Implemented; CI and acceptance pending |
 | 5 | Story Mode and replay endings | Pending |
 | 6 | Reuse Trust Garden FastAPI/WebSocket for multiplayer | Pending |
 | 7 | Sound and UX polish | Pending |
@@ -37,3 +37,8 @@ User explicitly accepted Sprint 2.2 visual quality and authorized Sprint 3 on 20
 
 ## Sprint 3
 Three skippable opening story beats, character-specific dialogue based on completed encounters and current human promise, host commentary on revealed actions. No changes to economic rules or bot policies. CI and acceptance pending.
+
+User accepted Sprint 3 and authorized Sprint 4 on 2026-12-05.
+
+## Sprint 4
+Procedural action cards and coin particles for all six seats after resolution, animated result cards, final winner portraits and festival confetti, including all tied first-place guests. Reduced-motion support; no changes to payoff, bot policies or accepted courtyard. CI and browser acceptance pending.
