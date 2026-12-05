@@ -150,3 +150,6 @@ el('host-portrait').innerHTML=portrait(6);
 renderIntro();
 collection();
 show('story');
+
+import { initOnline } from './online';
+initOnline();

@@ -8,7 +8,7 @@
 | 3 | Dialogue depth, introductory story scenes | **Accepted — 2026-12-05** |
 | 4 | Reveal effects, reactions, celebration art | **Accepted — 2026-12-05** |
 | 5 | Story Mode and replay endings | **Accepted — excellent — 2026-12-05** |
-| 6 | Reuse Trust Garden FastAPI/WebSocket for multiplayer | Pending |
+| 6 | Reuse Trust Garden FastAPI/WebSocket for multiplayer | Initial implementation; hosting and integration pending |
 | 7 | Sound and UX polish | Pending |
 | 8 | Alpha release and playtesting | Pending |
 
@@ -51,3 +51,6 @@ Four deterministic narrative endings, chapter labels, relationship and promise c
 
 ## Sprint 5 acceptance — 2026-12-05
 User explicitly accepted Sprint 5 with excellent evaluation. Deploy Làng Lươn run 47508720462: success; Game CI run 47508720417: success. Alpha 0.5 is the accepted solo baseline. Sprint 6 awaits authorization; preserve economy, bots, story and visuals.
+
+## Sprint 6 initial implementation
+Copied Trust Garden party backend into independent service; added chat and mandatory promise. Separate online lobby and result UI, configurable API URL, Render blueprint. Solo baseline preserved. Online Phaser effects and narrative parity, hosting and multi-device acceptance remain pending.
