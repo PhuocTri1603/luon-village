@@ -25,3 +25,6 @@ User confirmed the black guest sprite rendering defect is fixed in the deployed 
 
 ## Sprint 2.1 — Procedural art upgrade
 User approved code-only original pixel art, no PNG assets. First pass: 64×64 layered character pixels, individual props, shaded palettes, expressions, roof and courtyard detailing. No game rule changes. CI and visual acceptance pending; multi-frame animation and full concept fidelity not yet achieved.
+
+### Round feedback and scenery refinement
+All six guests receive actual per-round score labels and opponent-addressed reactions from resolved matches. Smaller 82px characters, procedural bamboo, moonlight and banquet details. CI and browser acceptance pending.

@@ -58,7 +58,7 @@ function render():void{
   const npc=characters[enemy];
   el('round-tag').textContent='CANH '+(round<=5?'ĐẦU':'SAU')+' · LƯỢT '+Math.min(round,10)+'/10';
   el('time-tag').textContent='THỜI VẬN H = '+p.h;
-  if(scene){scene.setOpponent(enemy);for(let i=0;i<6;i++)scene.setMood(i,'idle');}
+  if(scene){scene.setOpponent(enemy);if(!p.outcome)scene.clearReactions();}
   el('scores').innerHTML=p.standings().map(r=>'<div class="score '+(r.seat===0?'self':'')+'"><span class="rank">'+r.rank+'</span><span>'+r.name+'</span><strong>'+r.score+' đ</strong></div>').join('');
   el('scene-meta').innerHTML='<div class="eyebrow">ĐỐI THỦ LƯỢT '+Math.min(round,10)+'</div>'+
     '<div class="npc-heading">'+portrait(enemy)+'<div><h2>'+npc.name+'</h2><div class="role">'+npc.role+'</div></div></div>';
@@ -93,8 +93,7 @@ function render():void{
     const myPoints=own.points[i],enemyPoints=own.points[1-i];
     const kept=p.promised!=='none'&&p.promised===ownAction;
     const theyKept=p.botPromise===theirs;
-    scene?.setMood(0,ownAction===theirs?'happy':ownAction==='C'?'surprised':'happy');
-    scene?.setMood(enemy,ownAction===theirs?'idle':theirs==='C'?'angry':'happy');
+    scene?.revealTurn(result);
     el('negotiation').innerHTML='<div class="dialogue"><span class="speaker">BÁ HỘ LỘC:</span><p>“Đã lật bài! Lời nói thì hay, làm mới biết.”</p></div>';
     el('controls').innerHTML='';
     el('reveal').innerHTML='<div class="step-heading">✦ KẾT QUẢ LƯỢT '+result.round+'</div>'+
@@ -120,6 +119,7 @@ function ending():void{
     '“Được! Ngươi mới chính là người biết xoay chuyển thời cuộc!” — Bá Hộ Lộc':
     '“Có thắng, có thua. Còn chữ tín hay không, tự các ngươi biết.” — Bá Hộ Lộc';
   el('final-board').innerHTML=standings.map(r=>'<div class="final-row '+(r.seat===0?'self':'')+'"><b>HẠNG '+r.rank+'</b><span>'+r.name+'</span><strong>'+r.score+' đồng</strong></div>').join('');
+  scene?.clearReactions();
   show('ending');
 }
 document.addEventListener('click',ev=>{

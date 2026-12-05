@@ -1,10 +1,14 @@
 import Phaser from 'phaser';
+import { characters } from './party';
+import type { Turn } from './economy';
 import { pixels, GRID, type Mood } from './pixelArt';
 
-const SEATS: Array<[number,number]> = [[480,422],[165,287],[300,159],[650,159],[796,287],[690,422]];
+const SEATS: Array<[number,number]> = [[240,425],[125,285],[240,155],[650,155],[650,285],[650,425]];
 
 export class VillageScene extends Phaser.Scene {
   private selected=5;
+  private reactions: Phaser.GameObjects.Text[]=[];
+  private revealed?:Turn;
   private guests: Phaser.GameObjects.Graphics[]=[];
   private moods: Mood[]=Array(6).fill('idle');
   private focus?:Phaser.GameObjects.Graphics;
@@ -18,8 +22,10 @@ export class VillageScene extends Phaser.Scene {
       const x=(i*173+31)%955,y=(i*59+17)%165;
       g.fillStyle(i%3?0xc8b980:0xf9e7aa).fillRect(x,y,3,3);
     }
-    g.fillStyle(0xf0d58b).fillRect(768,33,56,56);
-    g.fillStyle(0x15263a).fillRect(782,20,56,56);
+    for(let i=0;i<36;i++){const x=(i*173+29)%960;g.fillStyle(0x203a46).fillRect(x,95+(i%4)*8,35,80);}
+    g.fillStyle(0xf0d58b,.12).fillCircle(800,65,55);
+    g.fillStyle(0xf0d58b).fillCircle(800,65,28);
+    g.fillStyle(0x15263a).fillCircle(812,54,25);
     g.fillStyle(0x273c43).fillRect(0,158,960,136);
     g.fillStyle(0x395047).fillRect(0,190,960,135);
     // A tiled village roof and four wooden pillars.
@@ -35,6 +41,16 @@ export class VillageScene extends Phaser.Scene {
     for(let i=0;i<160;i++){
       const x=(i*127)%955,y=324+(i*47)%205;
       g.fillStyle(i%2?0x526d46:0x3b5438).fillRect(x,y,10,6);
+    }
+    // Bamboo grove and flowering shrubs, hand-drawn in layered pixels.
+    for(const x of [12,38,64,890,918,944]){
+      g.fillStyle(0x263e34).fillRect(x,145,8,170);
+      g.fillStyle(0x6b8950).fillRect(x+2,145,3,165);
+      for(let y=158;y<300;y+=28){g.fillStyle(0x8c9d60).fillRect(x,y,8,3);g.fillStyle(0x405e3d).fillRect(x-13,y-8,18,5);g.fillRect(x+5,y+5,16,5);}
+    }
+    for(const x of [20,72,860,920])for(let j=0;j<7;j++){
+      g.fillStyle(0x304c36).fillRect(x+j*5,330-(j%3)*6,12,14);
+      g.fillStyle(j%2?0xe0b56b:0xb97072).fillRect(x+j*5+3,330-(j%3)*6,4,4);
     }
     // Handmade mat + banquet table.
     g.fillStyle(0x302f22).fillRect(265,213,430,222);
@@ -79,6 +95,16 @@ export class VillageScene extends Phaser.Scene {
       g.fillStyle(0xeeb35f,.12).fillCircle(x+15,194,43);
       for(let j=0;j<4;j++)g.fillStyle(0xa44c32).fillRect(x+5+j*6,179,2,26);
     }
+    // Woven borders, wood grain and porcelain dishes.
+    for(let x=282;x<680;x+=12){g.fillStyle(0xe3bd72).fillRect(x,228,6,3);g.fillRect(x,416,6,3);}
+    for(let y=260;y<390;y+=18){g.fillStyle(0x986b3e).fillRect(312,y,32,2);g.fillRect(620,y,28,2);}
+    for(const [x,y] of [[370,288],[600,288],[368,371],[602,371],[490,335]]){
+      g.fillStyle(0x79523a).fillEllipse(x,y+3,48,28);
+      g.fillStyle(0xe9d9ae).fillEllipse(x,y,46,26);
+      g.fillStyle(0x6d9284).fillEllipse(x,y,37,20);
+      g.fillStyle(0xf2e4c3).fillEllipse(x,y,31,16);
+      for(let j=0;j<5;j++)g.fillStyle(j%2?0xb75e39:0x6d913f).fillRect(x-12+j*5,y-4+(j%2)*5,5,6);
+    }
     // Distinct silhouettes for the six animal guests.
     for(let i=0;i<6;i++)this.makeCharacter(i,SEATS[i][0],SEATS[i][1]);
     this.focus=this.add.graphics();
@@ -90,7 +116,7 @@ export class VillageScene extends Phaser.Scene {
     const g=this.add.graphics({x,y});
     this.guests[i]=g;
     this.drawGuest(i);
-    this.add.text(x,y+58,['MÈO MUN','CÔ THỎ','THẦY ẾCH','CÁO CHÍN','ÔNG GẤU','CHÚ TRÚC'][i],
+    this.add.text(x,y+47,['MÈO MUN','CÔ THỎ','THẦY ẾCH','CÁO CHÍN','ÔNG GẤU','CHÚ TRÚC'][i],
       {fontFamily:'monospace',fontSize:'15px',color:'#f8e8bf',backgroundColor:'#223226',padding:{x:8,y:5}}).setOrigin(.5);
     if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
       this.tweens.add({targets:g,y:y-3,duration:850+i*97,yoyo:true,repeat:-1});
@@ -101,9 +127,30 @@ export class VillageScene extends Phaser.Scene {
     g.clear();
     // Render the same pixel rectangles as the HTML portrait synchronously.
     // No SVG image decoding, asynchronous texture events or placeholder texture.
-    const scale=104/GRID;
+    const scale=82/GRID;
     for(const {x,y,w,h,color} of pixels(seat,this.moods[seat])){
       g.fillStyle(parseInt(color.slice(1),16),1).fillRect((x-GRID/2)*scale,(y-GRID/2)*scale,w*scale,h*scale);
+    }
+  }
+  clearReactions():void{
+    for(const t of this.reactions){this.tweens.killTweensOf(t);t.destroy();}
+    this.reactions=[];this.revealed=undefined;
+    for(let i=0;i<6;i++)this.setMood(i,'idle');
+  }
+  revealTurn(turn:Turn):void{
+    if(this.revealed===turn||!this.guests[5])return;
+    this.clearReactions();this.revealed=turn;
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for(const m of turn.matches)for(let i=0;i<2;i++){
+      const seat=m.seats[i],opp=m.seats[1-i],a=m.actions[i],b=m.actions[1-i];
+      const [x,y]=SEATS[seat];
+      const line=a==='C'?(b==='C'?'Hợp tác vui vẻ!':'Đồ lừa đảo!'):(b==='C'?'Bị lừa rồi nhá!':'Hừ, cũng cáo già!');
+      this.setMood(seat,a==='C'&&b==='D'?'angry':a==='D'&&b==='D'?'surprised':'happy');
+      const points=m.points[i];
+      const score=this.add.text(x-46,y-12,(points>=0?'+':'')+points,{fontFamily:'monospace',fontSize:'23px',fontStyle:'bold',color:points>=0?'#ffe18a':'#ff9a8a',stroke:'#30241c',strokeThickness:5}).setOrigin(1,.5).setDepth(20);
+      const speech=this.add.text(x+45,y-26,characters[opp].name+':\n'+line,{fontFamily:'Arial',fontSize:'14px',color:'#30251c',backgroundColor:'#f3dfaf',padding:{x:7,y:5},wordWrap:{width:126}}).setDepth(21);
+      this.reactions.push(score,speech);
+      if(!reduced)this.tweens.add({targets:score,y:y-43,duration:850,ease:'Cubic.Out',hold:1300,alpha:.35});
     }
   }
   setMood(seat:number,mood:Mood):void{
@@ -114,7 +161,7 @@ export class VillageScene extends Phaser.Scene {
     this.selected=seat;
     if(!this.focus||!this.marker)return;
     const [x,y]=SEATS[seat];
-    this.focus.clear().lineStyle(5,0xf7d482,1).strokeRect(x-57,y-57,114,135);
-    this.marker.setPosition(x,y-70);
+    this.focus.clear().lineStyle(5,0xf7d482,1).strokeRect(x-44,y-44,88,105);
+    this.marker.setPosition(x,y-53);
   }
 }
