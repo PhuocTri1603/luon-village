@@ -19,3 +19,6 @@ Sprint 1 design reference: trust-game approved Party 5.1 strategies and economy;
 User explicitly accepted Sprint 1 after live gameplay testing. CI run 47504402281 passed; Pages deployment run 47504672572 succeeded for commit 8ffddeafb5369f88290f66d94a4713dc83ac1eb7. Next: Sprint 2 art and village design. No gameplay changes authorized by this acceptance.
 
 Sprint 2: original vector pixel-grid sprites and icons, village illustration, NPC portraits and reveal expressions. No economic engine changes. Map is an illustrated intro, not a navigable world. Further animation and polish remain possible.
+
+## Sprint 2 rendering verification — 2026-12-05
+User confirmed the black guest sprite rendering defect is fixed in the deployed browser game. Rendering fix fd47b67; deployment workflow fix 152d091; CI 47505809714 and Pages run 47505809713 succeeded. This confirms the reported visual defect is resolved; full Sprint 2 acceptance is not separately recorded yet.
