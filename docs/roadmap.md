@@ -4,8 +4,8 @@
 |---|---|---|
 | 1 | Independent repo; public payoff; 10-round solo game; approved 5 bot policies; procedurally drawn 8-bit scene; basic story; build/test/deploy | **Accepted — 2026-12-05** |
 | 2 | Original sprites, animation, improved village pixel art | Implemented; CI and live acceptance pending |
-| 2.2 | Living Village: layered courtyard, balanced seats, animation, feedback | Implemented; CI and visual acceptance pending |
-| 3 | Dialogue depth, introductory story scenes | Pending |
+| 2.2 | Living Village: layered courtyard, balanced seats, animation, feedback | **Accepted — 2026-12-05** |
+| 3 | Dialogue depth, introductory story scenes | Implemented; CI and acceptance pending |
 | 4 | Reveal effects, reactions, celebration art | Pending |
 | 5 | Story Mode and replay endings | Pending |
 | 6 | Reuse Trust Garden FastAPI/WebSocket for multiplayer | Pending |
@@ -32,3 +32,8 @@ All six guests receive actual per-round score labels and opponent-addressed reac
 
 ## Sprint 2.2 — Living Village
 Code-only scene rebuild with perspective table, six symmetric seats, layered manor, trees, stone tiles and animated fireflies. 96-grid coordinate conversion of existing sprites with blink and arm animation; not a complete hand-redrawn 96px art set. Score holds bright for two seconds after rising; speech tails added. No economy or bot changes. Browser visual acceptance pending.
+
+User explicitly accepted Sprint 2.2 visual quality and authorized Sprint 3 on 2026-12-05. Preserve accepted art.
+
+## Sprint 3
+Three skippable opening story beats, character-specific dialogue based on completed encounters and current human promise, host commentary on revealed actions. No changes to economic rules or bot policies. CI and acceptance pending.

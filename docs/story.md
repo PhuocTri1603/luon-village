@@ -25,3 +25,6 @@ Witty Vietnamese conversations about promises, reputation, greed and bargaining.
 2. Mâm cỗ thử lòng
 3. Nợ cũ gặp lại
 4. Tiếng gà gáy sáng
+
+## Sprint 3 implementation
+Three opening beats: Mèo Mun receives the invitation, Bá Hộ Lộc explains the stakes, Cáo Chín welcomes the guest. Dialogue recalls the actual previous encounter and acknowledges the human's public promise without revealing hidden bot actions. Host comments after reveal. Full branching story mode remains Sprint 5.

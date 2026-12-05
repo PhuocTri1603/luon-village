@@ -4,6 +4,7 @@ import { type Action, type PromiseAction } from './economy';
 import { VillageScene } from './villageScene';
 import { portrait, symbol } from './pixelArt';
 import { villageMap } from './villageMap';
+import { intro, dialogue, hostReaction } from './story';
 import './style.css';
 
 const el=(id:string):HTMLElement=>{
@@ -17,6 +18,9 @@ const pair=(a:number,b:number):string=>'<strong>'+a+'</strong><span class="slash
 let party:Party|null=null;
 let scene:VillageScene|null=null;
 let phaser:Phaser.Game|null=null;
+let introIndex=0;
+function renderIntro():void{const beat=intro[introIndex];el('intro-beat').innerHTML=portrait(beat.seat)+'<div><b>'+beat.title+'</b><p>“'+beat.line+'”</p><small>'+(introIndex+1)+' / '+intro.length+'</small></div>';el('intro-next').hidden=introIndex===intro.length-1;}
+
 
 function show(id:'story'|'play'|'ending'):void{
   for(const p of ['story','play','ending'])el(p).hidden=p!==id;
@@ -36,20 +40,6 @@ function begin():void{
     });
   }
   render();
-}
-function eventFor(name:string,round:number):string{
-  const npc=characters.find(c=>c.name===name);
-  const base=npc?.line??'Tiền tài vốn chẳng chừa ai.';
-  const p=party;
-  if(!p)return base;
-  const seen=[...p.history].reverse().find(t=>t.matches.some(m=>m.seats.includes(0)&&m.seats.includes(p.opponent)));
-  if(!seen)return base;
-  const m=seen.matches.find(m=>m.seats.includes(0)&&m.seats.includes(p.opponent));
-  if(!m)return base;
-  const a=m.actions[m.seats.indexOf(p.opponent)],b=m.actions[m.seats.indexOf(0)];
-  if(a==='D'&&b==='C')return 'Lần trước... chuyện làm ăn ấy mà. Đừng để bụng!';
-  if(a==='C'&&b==='D')return 'Lần trước ta nhớ rõ đấy. Lần này tính sao?';
-  return round>5?'Lâu ngày gặp lại, xin chén trà kết nghĩa?':base;
 }
 function render():void{
   const p=party;if(!p)return;
@@ -71,7 +61,7 @@ function render():void{
     '</tbody></table><div class="matrix-tip">Ma trận cố định cả trận. Lời hứa không ràng buộc lá bài.</div>';
   const result=p.outcome;
   if(!result){
-    el('negotiation').innerHTML='<div class="dialogue"><span class="speaker">'+npc.name+':</span><p>“'+eventFor(npc.name,round)+'”</p></div>'+
+    el('negotiation').innerHTML='<div class="dialogue"><span class="speaker">'+npc.name+':</span><p>“'+dialogue(enemy,p.history,round,p.promised)+'”</p></div>'+
       '<div class="promise-banner"><span>HỌ HỨA</span><b>'+ (p.botPromise==='C'?symbol('C')+' Giữ chữ tín':symbol('D')+' Lật kèo')+'</b></div>';
     if(p.promised===null){
       el('controls').innerHTML='<div class="step-heading">I · NÓI MỘT LỜI TRƯỚC KHI CHỌN</div>'+
@@ -94,7 +84,7 @@ function render():void{
     const kept=p.promised!=='none'&&p.promised===ownAction;
     const theyKept=p.botPromise===theirs;
     scene?.revealTurn(result);
-    el('negotiation').innerHTML='<div class="dialogue"><span class="speaker">BÁ HỘ LỘC:</span><p>“Đã lật bài! Lời nói thì hay, làm mới biết.”</p></div>';
+    el('negotiation').innerHTML='<div class="dialogue"><span class="speaker">BÁ HỘ LỘC:</span><p>“'+hostReaction(ownAction,theirs)+'”</p></div>';
     el('controls').innerHTML='';
     el('reveal').innerHTML='<div class="step-heading">✦ KẾT QUẢ LƯỢT '+result.round+'</div>'+
       '<div class="reveal-grid"><div><small>BẠN</small><b>'+compact(ownAction)+' '+LABEL[ownAction]+'</b><strong>+'+myPoints+' đồng</strong>'+
@@ -127,6 +117,7 @@ document.addEventListener('click',ev=>{
   if(!button)return;
   const cmd=button.dataset.do;
   try {
+    if(cmd==='introNext'){introIndex=Math.min(introIndex+1,intro.length-1);renderIntro();return;}
     if(cmd==='start'||cmd==='replay'){begin();return;}
     if(!party)return;
     if(cmd==='promiseC'||cmd==='promiseD'||cmd==='promiseNone'){
@@ -144,4 +135,5 @@ document.addEventListener('click',ev=>{
 });
 el('village-map').innerHTML=villageMap();
 el('host-portrait').innerHTML=portrait(6);
+renderIntro();
 show('story');

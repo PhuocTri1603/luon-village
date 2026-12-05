@@ -98,3 +98,5 @@ button.action b{font-size:26px}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 
 .pixel-portrait{display:inline-block;width:76px;height:76px;flex-shrink:0;background:#1d3026;border:3px solid #a68a55;image-rendering:pixelated}.pixel-portrait svg{width:100%;height:100%;display:block}.pixel-icon{width:1.3em;height:1.3em;vertical-align:middle;display:inline-block}.npc-heading{display:flex;align-items:center;gap:14px;margin:8px 0 14px}.npc-heading .role{margin:0}.npc-heading h2{margin:0 0 6px}.village-map{border:4px solid #967849;box-shadow:5px 5px #17251d;overflow:hidden}.village-map>svg{display:block;width:100%;height:auto}.map-walker{animation:walk-in 3s steps(12) both}@keyframes walk-in{from{transform:translateY(14px)}to{transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.map-walker{animation:none}}
+
+.story-beat{display:flex;align-items:center;gap:16px;text-align:left;padding:16px;margin:16px 0;border:1px solid #a98449;background:#26382b;color:#e7d6af}.story-beat .pixel-portrait{flex:none;width:80px;height:80px}.story-beat p{margin:8px 0}.story-beat small{color:#c6aa70}
