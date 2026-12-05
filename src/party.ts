@@ -26,7 +26,7 @@ export class Party {
     this.prepare();
   }
 
-  get round(): number { return this.history.length + 1; }
+  get round(): number { return this.lastTurn ? this.history.length : this.history.length + 1; }
   get finished(): boolean { return this.history.length === ROUNDS; }
   get opponent(): number { return opponentOf(0,Math.min(this.round,ROUNDS)); }
   get promised(): PromiseAction | null { return this.promise; }
@@ -37,6 +37,7 @@ export class Party {
 
   private prepare(): void {
     if (this.finished) return;
+    this.lastTurn=null; // Advance display round only after the reveal was acknowledged.
     const plans: Record<number,BotPlan> = {};
     for (let i=1;i<SEATS;i++) {
       const opponent=opponentOf(i,this.round);
