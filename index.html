@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#1a271f"/>
+  <meta name="description" content="Làng Lươn — một đêm dự tiệc, mười lần thử lòng. Game đấu trí 8-bit Việt Nam."/>
+  <title>Làng Lươn | Tiệc Nhà Phú Hộ</title>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar"><div class="wordmark">⛩ LÀNG LƯƠN <span>TIỆC NHÀ PHÚ HỘ</span></div><div class="topbar-right">GAME 8-BIT VIỆT NAM · ALPHA 0.1</div></header>
+  <main>
+    <section id="story" class="story">
+      <div class="story-kicker">✦ ĐÊM RẰM · LÀNG ĐÔNG PHÚC ✦</div>
+      <h1>Tiệc Nhà<br/><em>Phú Hộ</em></h1>
+      <p class="story-lead">Một mâm cỗ. Sáu kẻ làm ăn. Mười lần thử lòng.</p>
+      <div class="invitation">
+        <div class="invitation-heading">THIỆP MỜI TỪ BÁ HỘ LỘC</div>
+        <p>“Đêm nay, ta cho các ngươi mười cơ hội làm ăn. Muốn giữ chữ tín thì giữ. Muốn lật kèo thì cứ thử. Đến tiếng gà gáy, ai nhiều tiền nhất, người đó được thừa hưởng cơ nghiệp!”</p>
+        <div class="seal">LỘC</div>
+      </div>
+      <div class="intro-controls">
+        <label for="h-select">Thời vận làm ăn (H)</label>
+        <select id="h-select"><option value="1">H = 1</option><option value="2">H = 2</option><option value="3" selected>H = 3 · Mặc định</option><option value="4">H = 4</option><option value="5">H = 5</option><option value="6">H = 6</option></select>
+        <button class="gold-button" data-do="start">BƯỚC VÀO MÂM TIỆC →</button>
+      </div>
+      <div class="story-foot">Luật lợi tức sẽ luôn công khai. Chỉ có lá bài của đối thủ là bí mật.</div>
+    </section>
+    <section id="play" hidden>
+      <div class="game-grid">
+        <div class="scene-column">
+          <div class="scene-wrap">
+            <div class="scene-banner"><span id="round-tag">CANH MỘT · LƯỢT 1/10</span><span id="time-tag">LÀNG ĐÔNG PHÚC</span></div>
+            <div id="game-canvas" aria-label="Cảnh bàn tiệc pixel art với sáu vị khách"></div>
+            <div class="stage-footer">TRONG MÂM CỖ · 6 NGƯỜI · 3 CẶP MỖI LƯỢT</div>
+          </div>
+          <div class="scoreboard card"><h2>SỔ TIỀN CỦA BÁ HỘ</h2><div id="scores"></div></div>
+        </div>
+        <aside class="decision card">
+          <div id="scene-meta"></div>
+          <div id="negotiation"></div>
+          <div id="matrix-ui"></div>
+          <div id="controls"></div>
+          <div id="reveal"></div>
+        </aside>
+      </div>
+      <div class="history card"><h2>CHUYỆN TRONG LÀNG</h2><div id="history-list">Chưa có chuyện gì để bàn.</div></div>
+    </section>
+    <section id="ending" hidden class="ending card">
+      <div class="story-kicker">✦ TIẾNG GÀ GÁY SÁNG ✦</div>
+      <h1 id="ending-title">MÂM TIỆC HẠ MÀN</h1>
+      <p id="ending-voice"></p>
+      <div id="final-board"></div>
+      <button class="gold-button" data-do="replay">DỰ TIỆC LẦN NỮA ↻</button>
+      <p class="fineprint">Chiến thắng là số tiền tích lũy cao nhất sau 10 lượt. Đồng hạng được ghi nhận.</p>
+    </section>
+  </main>
+  <footer class="footer">LÀNG LƯƠN · BẢN THỬ NGHIỆM SPRINT 1 · CƠ CHẾ KINH TẾ GIỮ NGUYÊN TỪ THE TRUST GARDEN</footer>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
