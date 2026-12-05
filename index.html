@@ -9,7 +9,8 @@
 </head>
 <body>
 <div class="shell">
-  <header class="topbar"><div class="wordmark">⛩ LÀNG LƯƠN <span>TIỆC NHÀ PHÚ HỘ</span></div><div class="topbar-right">GAME 8-BIT VIỆT NAM · ALPHA 0.6</div></header>
+  <header class="topbar"><div class="wordmark">⛩ LÀNG LƯƠN <span>TIỆC NHÀ PHÚ HỘ</span></div><div class="topbar-right">GAME 8-BIT VIỆT NAM · ALPHA 0.7</div></header>
+  <div class="audio-bar"><button id="audio-toggle" type="button" aria-pressed="false">Âm thanh: Tắt</button><label for="audio-volume">Âm lượng</label><input id="audio-volume" type="range" min="0" max="100" value="35"/></div>
   <main>
     <section id="story" class="story">
       <div class="story-kicker">✦ ĐÊM RẰM · LÀNG ĐÔNG PHÚC ✦</div>
@@ -20,7 +21,7 @@
         <p>“Đêm nay, ta cho các ngươi mười cơ hội làm ăn. Muốn giữ chữ tín thì giữ. Muốn lật kèo thì cứ thử. Đến tiếng gà gáy, ai nhiều tiền nhất, người đó được thừa hưởng cơ nghiệp!”</p>
         <div class="seal">LỘC</div>
       </div>
-      <div class="story-beat" id="intro-beat" aria-live="polite"></div><button class="gold-button" id="intro-next" data-do="introNext">ĐỌC TIẾP →</button><div class="intro-controls">
+      <div class="story-beat" id="intro-beat" aria-live="polite"></div><button class="gold-button" id="intro-next" data-do="introNext">ĐỌC TIẾP →</button><details class="story-panel tutorial"><summary>HƯỚNG DẪN CHƠI</summary><p>Bạn là Mèo Mun, đấu với năm vị khách trong 10 lượt. Mỗi người gặp từng đối thủ hai lần.</p><p>1. Chọn lời hứa (hoặc không hứa). 2. Chọn lá bài bí mật: giữ chữ tín hoặc lật kèo. 3. Xem kết quả và tiếp tục.</p><p>Bảng lợi tức ghi tiền của bạn / đối thủ. H cố định trong trận. Lời hứa không bắt buộc phải thực hiện. Người nhiều tiền nhất thắng; danh tiếng và kết cục là thành tích riêng.</p></details><div class="intro-controls">
         <label for="h-select">Thời vận làm ăn (H)</label>
         <select id="h-select"><option value="1">H = 1</option><option value="2">H = 2</option><option value="3" selected>H = 3 · Mặc định</option><option value="4">H = 4</option><option value="5">H = 5</option><option value="6">H = 6</option></select>
         <button class="gold-button" data-do="start">BƯỚC VÀO MÂM TIỆC →</button>
@@ -56,7 +57,7 @@
       <p class="fineprint">Chiến thắng là số tiền tích lũy cao nhất sau 10 lượt. Đồng hạng được ghi nhận.</p>
     </section>
   </main>
-  <footer class="footer">LÀNG LƯƠN · BẢN THỬ NGHIỆM SPRINT 6 · CƠ CHẾ KINH TẾ GIỮ NGUYÊN TỪ THE TRUST GARDEN</footer>
+  <footer class="footer">LÀNG LƯƠN · BẢN THỬ NGHIỆM SPRINT 7 · CƠ CHẾ KINH TẾ GIỮ NGUYÊN TỪ THE TRUST GARDEN</footer>
 </div>
 <script type="module" src="/src/main.ts"></script>
 </body>

@@ -9,7 +9,7 @@
 | 4 | Reveal effects, reactions, celebration art | **Accepted — 2026-12-05** |
 | 5 | Story Mode and replay endings | **Accepted — excellent — 2026-12-05** |
 | 6 | Reuse Trust Garden FastAPI/WebSocket for multiplayer | Deferred by user; initial code retained |
-| 7 | Sound and UX polish | Pending |
+| 7 | Sound and UX polish | Implemented; CI and acceptance pending |
 | 8 | Alpha release and playtesting | Pending |
 
 Canonical files only; revise the existing document and use Git history for versions.
@@ -57,3 +57,6 @@ Copied Trust Garden party backend into independent service; added chat and manda
 
 ## Solo-first release decision
 User requested completing the single-player game before multiplayer. Hide online entry, retain backend and online code for future work. Sprint 6 is deferred, not accepted. Proceed with Sprint 7 solo sound/UX and Sprint 8 solo release/playtesting. No backend hosting required for solo release.
+
+## Sprint 7 — solo sound and UX
+Original procedural pentatonic-inspired music and click/reveal/coin/win/loss cues via Web Audio, opt-in audio and persistent volume, pause on hidden tab, tutorial and mobile decision-first ordering, focus outlines. Deferred online initializer disabled. No economy, bot, narrative or scene changes. CI and browser audio/mobile acceptance pending.

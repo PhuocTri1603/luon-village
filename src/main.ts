@@ -6,6 +6,7 @@ import { portrait, symbol } from './pixelArt';
 import { villageMap } from './villageMap';
 import { intro, dialogue, hostReaction } from './story';
 import { storyStats, chooseEnding, relationLabel, chapter, endings, loadCollection, saveCollection } from './storyMode';
+import { audio, initAudio } from './audio';
 import './style.css';
 
 const el=(id:string):HTMLElement=>{
@@ -111,6 +112,7 @@ function ending():void{
   const standings=p.standings();
   const mine=standings.find(r=>r.seat===0)!;
   const winners=standings.filter(r=>r.rank===1);
+  audio.cue(mine.rank===1?'win':'lose');
   el('ending-title').textContent=winners.length>1?'ĐỒNG HẠNG NHẤT':mine.rank===1?'NGƯỜI THỪA KẾ':'MÂM TIỆC HẠ MÀN';
   el('celebration').innerHTML='<div class="festival-sparks" aria-hidden="true">'+Array.from({length:24},(_,i)=>'<i style="--x:'+((i*37)%100)+'%;--d:'+(i%8)*.13+'s;--c:'+(['#eac46e','#b75b42','#8eb26a'][i%3])+'"></i>').join('')+'</div><div class="winner-caption">✦ '+(winners.length>1?'CÁC VỊ ĐỒNG HẠNG NHẤT':'VINH DANH NGƯỜI THẮNG')+' ✦</div><div class="winner-cast">'+winners.map(w=>'<div>'+portrait(w.seat,'happy')+'<b>'+w.name+'</b><span>'+w.score+' đồng</span></div>').join('')+'</div>';
   el('ending-voice').textContent=winners.length>1?'“Các ngươi ngang tài ngang sức!” — Bá Hộ Lộc':mine.rank===1?
@@ -129,6 +131,8 @@ document.addEventListener('click',ev=>{
   if(!button)return;
   const cmd=button.dataset.do;
   try {
+    void audio.unlock();
+    if(cmd!=='playC'&&cmd!=='playD'&&cmd!=='ending')audio.cue('click');
     if(cmd==='introNext'){introIndex=Math.min(introIndex+1,intro.length-1);renderIntro();return;}
     if(cmd==='start'||cmd==='replay'){begin();return;}
     if(!party)return;
@@ -137,6 +141,7 @@ document.addEventListener('click',ev=>{
       party.setPromise(val);
     }else if(cmd==='playC'||cmd==='playD'){
       party.play(cmd==='playC'?'C':'D');
+      audio.cue('reveal');
     }else if(cmd==='next'){
       party.next();
     }else if(cmd==='ending'){ending();return;}
@@ -151,5 +156,4 @@ renderIntro();
 collection();
 show('story');
 
-import { initOnline } from './online';
-initOnline();
+initAudio();
