@@ -4,6 +4,7 @@
 |---|---|---|
 | 1 | Independent repo; public payoff; 10-round solo game; approved 5 bot policies; procedurally drawn 8-bit scene; basic story; build/test/deploy | **Accepted — 2026-12-05** |
 | 2 | Original sprites, animation, improved village pixel art | Implemented; CI and live acceptance pending |
+| 2.2 | Living Village: layered courtyard, balanced seats, animation, feedback | Implemented; CI and visual acceptance pending |
 | 3 | Dialogue depth, introductory story scenes | Pending |
 | 4 | Reveal effects, reactions, celebration art | Pending |
 | 5 | Story Mode and replay endings | Pending |
@@ -28,3 +29,6 @@ User approved code-only original pixel art, no PNG assets. First pass: 64×64 la
 
 ### Round feedback and scenery refinement
 All six guests receive actual per-round score labels and opponent-addressed reactions from resolved matches. Smaller 82px characters, procedural bamboo, moonlight and banquet details. CI and browser acceptance pending.
+
+## Sprint 2.2 — Living Village
+Code-only scene rebuild with perspective table, six symmetric seats, layered manor, trees, stone tiles and animated fireflies. 96-grid coordinate conversion of existing sprites with blink and arm animation; not a complete hand-redrawn 96px art set. Score holds bright for two seconds after rising; speech tails added. No economy or bot changes. Browser visual acceptance pending.

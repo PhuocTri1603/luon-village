@@ -1,5 +1,5 @@
 export type Mood='idle'|'walk'|'happy'|'angry'|'surprised';
-export const GRID=64;
+export const GRID=96;
 const palettes=[
  ['#252c39','#465064','#798496','#b9a16a','#803d39','#b75c48'],
  ['#9d7f87','#e4cfc4','#fff0db','#c18b95','#85465c','#d88a9d'],
@@ -29,7 +29,7 @@ export function pixels(seat:number,mood:Mood='idle',frame=0):Pixel[]{
  if(seat===2){oval(9,10,22,21,dark);oval(33,10,22,21,dark);oval(12,12,16,16,light);oval(36,12,16,16,light);r(29,20,6,2,ink);}
  const eyeY=seat===2?19:25;
  for(const x of [18,39]){
-  if(mood==='happy'){r(x,eyeY+2,8,2,ink);r(x+1,eyeY,6,2,ink);}
+  if(mood==='happy'||(mood==='idle'&&frame===7)){r(x,eyeY+2,8,2,ink);r(x+1,eyeY,6,2,ink);}
   else{r(x,eyeY,8,mood==='surprised'?9:6,ink);r(x+1,eyeY+1,6,mood==='surprised'?7:4,seat===0?gold:'#f5e6c8');r(x+3,eyeY+1,3,mood==='surprised'?6:4,ink);r(x+3,eyeY+1,1,1,'#ffffff');}
  }
  if(mood==='angry'||seat===5){r(16,eyeY-3,6,2,ink);r(22,eyeY-1,5,2,ink);r(38,eyeY-1,5,2,ink);r(43,eyeY-3,6,2,ink);}
@@ -48,10 +48,11 @@ export function pixels(seat:number,mood:Mood='idle',frame=0):Pixel[]{
  if(seat===2||seat===5){r(34,43,22,14,ink);r(35,44,10,11,'#b58b57');r(46,44,9,11,'#e0c18a');for(let j=0;j<3;j++)r(47,46+j*3,6,1,'#96764e');}
  if(seat===4){r(45,42,10,10,ink);r(46,43,8,7,'#e4d3aa');r(47,44,6,2,'#9a6742');}
  if(seat===0){r(17,40,29,4,'#a3483c');r(35,44,5,8,'#803d39');}
- return p;
+ if(mood==='happy'||mood==='angry'){const lift=[0,2,4,5,4,2,0,0][frame%8];oval(8,43-lift,9,11,ink);oval(9,44-lift,7,8,mid);}
+ return p.map(({x,y,w,h,color})=>({x:Math.round(x*1.5),y:Math.round(y*1.5),w:Math.round((x+w)*1.5)-Math.round(x*1.5),h:Math.round((y+h)*1.5)-Math.round(y*1.5),color}));
 }
 export function sprite(seat:number,mood:Mood='idle',frame=0):string{
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">'+pixels(seat,mood,frame).map(({x,y,w,h,color})=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+color+'"/>').join('')+'</svg>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" shape-rendering="crispEdges">'+pixels(seat,mood,frame).map(({x,y,w,h,color})=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+color+'"/>').join('')+'</svg>';
 }
 export function portrait(seat:number,mood:Mood='idle'):string{return '<span class="pixel-portrait" aria-hidden="true">'+sprite(seat,mood)+'</span>';}
 export function symbol(kind:'C'|'D'|'none'|'coin'|'scroll'):string{

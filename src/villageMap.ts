@@ -13,5 +13,5 @@ export function villageMap():string{
  r(57,67,18,12,'#7b8173');r(60,69,12,6,'#263d4c');
  r(165,44,65,29,'#8b6844');r(160,39,75,8,'#9c4b35');r(166,32,63,7,'#bf6a40');r(188,51,19,22,'#49392b');r(174,51,6,9,'#e8bd66');r(216,51,6,9,'#e8bd66');
  for(let i=0;i<5;i++)r(163+i*15,40,2,6,'#6e3e2c');
- return '<svg viewBox="0 0 240 112" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">'+p+'<svg class="map-walker" x="108" y="80" width="20" height="20" viewBox="0 0 64 64">'+sprite(0,'walk').replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</svg></svg>';
+ return '<svg viewBox="0 0 240 112" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">'+p+'<svg class="map-walker" x="108" y="80" width="20" height="20" viewBox="0 0 96 96">'+sprite(0,'walk').replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</svg></svg>';
 }
