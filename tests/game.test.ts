@@ -49,7 +49,10 @@ test('full ten-round game has no secret pre-reveal actions in public state',()=>
     assert.ok(botPromise==='C'||botPromise==='D');
     g.setPromise(r%2?'C':'none');
     assert.throws(()=>g.setPromise('D'));
+    const opponent=g.opponent;
     g.play(r%2?'D':'C');
+    assert.equal(g.round,r,'Reveal must not advance round prematurely');
+    assert.equal(g.opponent,opponent,'Reveal must stay with the same opponent');
     const turn=g.history.at(-1)!;
     assert.equal(turn.round,r);
     assert.equal(turn.matches.length,3);
