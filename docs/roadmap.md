@@ -6,7 +6,7 @@
 | 2 | Original sprites, animation, improved village pixel art | Implemented; CI and live acceptance pending |
 | 2.2 | Living Village: layered courtyard, balanced seats, animation, feedback | **Accepted — 2026-12-05** |
 | 3 | Dialogue depth, introductory story scenes | **Accepted — 2026-12-05** |
-| 4 | Reveal effects, reactions, celebration art | Implemented; CI and acceptance pending |
+| 4 | Reveal effects, reactions, celebration art | **Accepted — 2026-12-05** |
 | 5 | Story Mode and replay endings | Pending |
 | 6 | Reuse Trust Garden FastAPI/WebSocket for multiplayer | Pending |
 | 7 | Sound and UX polish | Pending |
@@ -42,3 +42,6 @@ User accepted Sprint 3 and authorized Sprint 4 on 2026-12-05.
 
 ## Sprint 4
 Procedural action cards and coin particles for all six seats after resolution, animated result cards, final winner portraits and festival confetti, including all tied first-place guests. Reduced-motion support; no changes to payoff, bot policies or accepted courtyard. CI and browser acceptance pending.
+
+## Sprint 4 acceptance — 2026-12-05
+User explicitly accepted Sprint 4. Game CI run 47508272994: success; Deploy Làng Lươn run 47508272981: success. Next: Sprint 5, pending user authorization. No gameplay changes.
