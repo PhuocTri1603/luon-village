@@ -7,7 +7,7 @@
 | 2.2 | Living Village: layered courtyard, balanced seats, animation, feedback | **Accepted — 2026-12-05** |
 | 3 | Dialogue depth, introductory story scenes | **Accepted — 2026-12-05** |
 | 4 | Reveal effects, reactions, celebration art | **Accepted — 2026-12-05** |
-| 5 | Story Mode and replay endings | Implemented; CI and acceptance pending |
+| 5 | Story Mode and replay endings | **Accepted — excellent — 2026-12-05** |
 | 6 | Reuse Trust Garden FastAPI/WebSocket for multiplayer | Pending |
 | 7 | Sound and UX polish | Pending |
 | 8 | Alpha release and playtesting | Pending |
@@ -48,3 +48,6 @@ User explicitly accepted Sprint 4. Game CI run 47508272994: success; Deploy Làn
 
 ## Sprint 5
 Four deterministic narrative endings, chapter labels, relationship and promise counters from completed turns, browser-local ending collection. Narrative only: no payoff, rank or bot changes. CI and acceptance pending.
+
+## Sprint 5 acceptance — 2026-12-05
+User explicitly accepted Sprint 5 with excellent evaluation. Deploy Làng Lươn run 47508720462: success; Game CI run 47508720417: success. Alpha 0.5 is the accepted solo baseline. Sprint 6 awaits authorization; preserve economy, bots, story and visuals.
