@@ -5,7 +5,7 @@ const SEATS: Array<[number,number]> = [[480,422],[165,287],[300,159],[650,159],[
 
 export class VillageScene extends Phaser.Scene {
   private selected=5;
-  private guests: Phaser.GameObjects.Image[]=[];
+  private guests: Phaser.GameObjects.Graphics[]=[];
   private moods: Mood[]=Array(6).fill('idle');
   private focus?:Phaser.GameObjects.Graphics;
   private marker?:Phaser.GameObjects.Text;
@@ -69,25 +69,30 @@ export class VillageScene extends Phaser.Scene {
     this.add.text(480,40,'TIỆC NHÀ PHÚ HỘ',{fontFamily:'monospace',fontSize:'22px',color:'#f2ce7f',fontStyle:'bold'}).setOrigin(.5);
   }
   private makeCharacter(i:number,x:number,y:number):void{
-    for(const mood of ['idle','happy','angry','surprised'] as const){
-      const key='guest-'+i+'-'+mood;
-      this.textures.addBase64(key,'data:image/svg+xml;base64,'+btoa(sprite(i,mood)));
-    }
-    const g=this.add.image(x,y,'__MISSING').setDisplaySize(104,104);
+    const g=this.add.graphics({x,y});
     this.guests[i]=g;
-    const key='guest-'+i+'-idle';
-    const apply=()=>{if(g.active)g.setTexture('guest-'+i+'-'+this.moods[i]).setDisplaySize(104,104);};
-    if(this.textures.exists(key))apply();else this.textures.once('addtexture-'+key,apply);
+    this.drawGuest(i);
     this.add.text(x,y+58,['MÈO MUN','CÔ THỎ','THẦY ẾCH','CÁO CHÍN','ÔNG GẤU','CHÚ TRÚC'][i],
       {fontFamily:'monospace',fontSize:'15px',color:'#f8e8bf',backgroundColor:'#223226',padding:{x:8,y:5}}).setOrigin(.5);
     if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
       this.tweens.add({targets:g,y:y-3,duration:850+i*97,yoyo:true,repeat:-1});
   }
+  private drawGuest(seat:number):void{
+    const g=this.guests[seat];
+    if(!g)return;
+    g.clear();
+    // Render the same pixel rectangles as the HTML portrait synchronously.
+    // No SVG image decoding, asynchronous texture events or placeholder texture.
+    const svg=sprite(seat,this.moods[seat]);
+    const scale=3.25;
+    for(const m of svg.matchAll(/<rect x="(-?\d+)" y="(-?\d+)" width="(\d+)" height="(\d+)" fill="#([0-9a-fA-F]{6})"\/>/g)){
+      const [,x,y,w,h,color]=m;
+      g.fillStyle(parseInt(color,16),1).fillRect((Number(x)-16)*scale,(Number(y)-16)*scale,Number(w)*scale,Number(h)*scale);
+    }
+  }
   setMood(seat:number,mood:Mood):void{
     this.moods[seat]=mood;
-    const key='guest-'+seat+'-'+mood;
-    const g=this.guests[seat];
-    if(g&&this.textures.exists(key))g.setTexture(key).setDisplaySize(104,104);
+    this.drawGuest(seat);
   }
   setOpponent(seat:number):void{
     this.selected=seat;
