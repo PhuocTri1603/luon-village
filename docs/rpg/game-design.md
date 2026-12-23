@@ -28,3 +28,7 @@ RPG 1 world/movement; 2 dialogue/quests; 3 encounter interface; 4 banquet prolog
 
 ## Acceptance record
 Owner explicitly approved D0.1–D0.8 and authorized World & Movement. Preserve main and legacy game.
+
+
+## Narrative revision — 2026-12-23
+Owner confirmed Minh/Nguyệt rescue journey and dragon-child bosses. Previous Mèo Mun wealth premise, chapter order and banquet-first demo are superseded as campaign direction; retained as historical baseline and optional legacy content. See [narrative design](narrative-design.md) for proposed details. Sprint 4 paused pending narrative approval. Existing technical decisions remain unless explicitly revised.
