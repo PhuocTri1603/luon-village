@@ -16,3 +16,11 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+      - name: Upload independent RPG preview
+        if: github.ref == 'refs/heads/rpg-development'
+        uses: actions/upload-artifact@v4
+        with:
+          name: long-mon-cuu-tu-preview
+          path: dist/
+          retention-days: 30
+          if-no-files-found: error
