@@ -1,0 +1,7 @@
+import {Encounter,practice} from './encounters';
+import {portrait} from '../pixelArt';
+export function mountPractice(root:HTMLElement,onClose:()=>void){
+ let game=new Encounter(practice);
+ const render=()=>{const v=game.view(),last=v.history.at(-1);root.innerHTML='<h2>'+v.title+'</h2><div class="fighters"><div>'+portrait(0)+'<b>Mèo Mun · '+v.scores[0]+'</b></div><div>'+portrait(2)+'<b>'+v.opponent+' · '+v.scores[1]+'</b></div></div><p>Lượt '+v.round+'/'+v.rounds+'</p><p>Cùng kéo: 4/4 · Đi riêng cả hai: 2/2 · Một người kéo: 0/2 (người kéo / người đi riêng).</p><div aria-live="polite">'+(v.phase==='choose'?'Đối thủ đã chốt bí mật. Hãy chọn.':v.phase==='reveal'&&last?'Bạn: '+last.player+' · Đối thủ: '+last.opponent+' · Điểm: '+last.points.join(' / '):v.outcome??'')+'</div><div class="battle-actions">'+(v.phase==='choose'?v.choices.map(c=>'<button data-action="'+c.id+'">'+c.label+'</button>').join(''):v.phase==='reveal'?'<button data-action="next">Tiếp tục</button>':'<button data-action="retry">Thử lại</button>')+'<button data-action="exit">Về làng</button></div><p>'+v.history.map((r,i)=>'L'+(i+1)+': '+r.player+'/'+r.opponent+' ('+r.points.join('/')+')').join(' · ')+'</p>';};
+ root.onclick=e=>{const action=(e.target as HTMLElement).closest<HTMLElement>('[data-action]')?.dataset.action;if(!action)return;if(action==='exit'){root.onclick=null;root.hidden=true;onClose();return;}if(action==='retry')game=new Encounter(practice);else if(action==='next')game.next();else game.submit(action);render();};root.hidden=false;render();
+}
