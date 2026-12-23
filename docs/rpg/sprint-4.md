@@ -1,0 +1,2 @@
+# Sprint 4 — Minh's departure
+Narrative opening six beats, procedural human sprites, village clue quest, chapter-end gate. Existing quest flags retained internally for compatibility; no banquet integration. Practice battle retained and movement lock corrected. No actual forest transition, save, playable Nguyệt or boss yet. NPC portraits provisional and shared human art. CI/manual acceptance pending; main untouched.

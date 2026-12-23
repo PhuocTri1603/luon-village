@@ -22,3 +22,6 @@ Each boss needs motivation, stakes, players, action sets, information, timing, p
 
 ## Migration
 Pause old Sprint 4. Preserve Sprint 1–3 code and legacy banquet, which may become optional content. No code changes or main changes in Sprint 0.1. Revised demo candidate: Minh's departure, first village quest and Tù Ngưu encounter; scope pending approval. Sprint 2–3 manual acceptance still pending. Next: approve narrative outline, then define opening chapter and first boss before implementation.
+
+## Approved direction and opening
+Owner selected B and requested implementation. Nguyệt voluntarily enters Long Cung as guarantor of a new water covenant after humans broke the old agreement. Minh begins with silver hairpin, dragon scale and letter; learns clues from villagers and departs toward Tù Ngưu. Nine children hold decision rights. Proposed endings: reunion, trade-off, sacrifice, dragon war, sustainable covenant. Parallel Nguyệt scenes and character progression deferred. Demo target 30–45 minutes, not yet achieved. Sprint 4 authorized; exact boss economics remain subject to design gates.

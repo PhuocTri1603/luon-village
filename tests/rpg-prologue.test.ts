@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {opening,humanPixels,humanGrid} from '../src/rpg/prologue';import {initialQuest,conversation,objective} from '../src/rpg/quests';
+test('opening and clue quest lead toward Tu Nguu',()=>{assert.equal(opening.length,6);assert.match(opening[5].line,/Long Cung/);let q=initialQuest();q=conversation(q,'rabbit').next;q=conversation(q,'frog').next;assert.match(conversation(q,'host').line,/tự nguyện/);q=conversation(q,'host').next;assert.match(objective(q),/Rừng Hòa Âm/);});
+test('human sprites stay inside grid',()=>{for(const n of [false,true])for(let i=0;i<8;i++)for(const p of humanPixels(i,n)){assert.ok(p.x>=0&&p.y>=0&&p.x+p.w<=humanGrid&&p.y+p.h<=humanGrid);}});

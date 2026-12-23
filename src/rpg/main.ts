@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { pixels, GRID } from '../pixelArt';
+import {humanPixels,humanGrid,opening,humanPortrait} from './prologue';
 import { TILE,WIDTH,HEIGHT,spawn,obstacles,landmarks,move,type Point } from './world';
 import {npcs,nearby,initialQuest,objective,conversation} from './quests';
 import {mountPractice} from './battleUI';
@@ -38,11 +38,11 @@ class World extends Phaser.Scene{
  else if(o.kind==='tree'){rect(x+w*.43,y+h*.4,w*.14,h*.6,0x755237);rect(x+8,y+12,w-16,h*.62,0x294f35);rect(x+20,y,w-40,h*.5,0x426d3d);rect(x+28,y+14,w-56,12,0x658b4c);}
  else rect(x,y,w,h,0x80543a);
  }
- for(const l of landmarks)this.add.text(l.x*TILE,l.y*TILE,l.name,{fontFamily:'monospace',fontSize:'14px',color:'#fff0c7',backgroundColor:'#26382b',padding:{x:5,y:3}}).setOrigin(.5);
+ for(const l of landmarks)this.add.text(l.x*TILE,l.y*TILE,l.name.replace('Nhà Bá Hộ Lộc','Nhà trưởng làng'),{fontFamily:'monospace',fontSize:'14px',color:'#fff0c7',backgroundColor:'#26382b',padding:{x:5,y:3}}).setOrigin(.5);
  this.target=this.add.zone(this.pos.x,this.pos.y,1,1);this.avatar=this.add.graphics().setDepth(10);
  this.cameras.main.setBounds(0,0,WIDTH*TILE,HEIGHT*TILE);this.cameras.main.startFollow(this.target,true,.15,.15);
  this.keys=this.input.keyboard!.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT') as Record<string,Phaser.Input.Keyboard.Key>;
- for(const n of npcs){const sprite=this.add.graphics().setDepth(9);for(const p of pixels(n.seat))sprite.fillStyle(parseInt(p.color.slice(1),16)).fillRect(n.x+(p.x-GRID/2)*.5,n.y+8+(p.y-GRID)*.5,p.w*.5,p.h*.5);this.add.text(n.x,n.y+13,n.name,{fontSize:'12px',color:'#fff0c7',backgroundColor:'#26382b'}).setOrigin(.5,0).setDepth(11);}
+ for(const n of npcs){const sprite=this.add.graphics().setDepth(9);for(const p of humanPixels(0,n.id==='rabbit'))sprite.fillStyle(parseInt(p.color.slice(1),16)).fillRect(n.x+(p.x-humanGrid/2)*1.5,n.y+8+(p.y-humanGrid)*1.5,p.w*1.5,p.h*1.5);this.add.text(n.x,n.y+13,n.name,{fontSize:'12px',color:'#fff0c7',backgroundColor:'#26382b'}).setOrigin(.5,0).setDepth(11);}
  journal.textContent=objective(this.quest);
  talk.onclick=()=>this.interact();
  const practiceButton=document.getElementById('practice') as HTMLButtonElement;
@@ -51,15 +51,16 @@ class World extends Phaser.Scene{
  this.draw(0);
  }
  private interact(){if(this.talking||this.battling)return;const n=nearby(this.pos);if(!n)return;const c=conversation(this.quest,n.id);this.talking=true;held.clear();speaker.textContent=n.name;line.textContent=c.line;accept.textContent=c.choice;dialog.hidden=false;talk.disabled=true;accept.focus();
- const close=()=>{this.talking=false;dialog.hidden=true;talk.disabled=false;held.clear();journal.textContent=objective(this.quest);talk.focus();};
+ const close=()=>{this.talking=false;dialog.hidden=true;talk.disabled=false;held.clear();journal.textContent=objective(this.quest);document.getElementById('chapter-end')!.hidden=!this.quest.invited;talk.focus();};
  accept.onclick=()=>{this.quest=c.next;close();};cancel.onclick=close;
  }
- private draw(frame:number){this.avatar.clear();for(const p of pixels(0,frame?'walk':'idle',frame)){const x=(p.x-GRID/2)*.5;this.avatar.fillStyle(parseInt(p.color.slice(1),16)).fillRect(this.facing===1?x:-x-p.w*.5,(p.y-GRID)*.5,p.w*.5,p.h*.5);}this.avatar.setPosition(this.pos.x,this.pos.y+8);}
- update(time:number,delta:number){if(this.talking)return;const n=nearby(this.pos);(document.getElementById('practice') as HTMLButtonElement).disabled=n?.id!=='frog';talk.disabled=!n;talk.textContent=n?'Nói chuyện: '+n.name+' (E)':'Đến gần NPC để nói chuyện';const down=(a:string,b:string,d:string)=>this.keys[a].isDown||this.keys[b].isDown||held.has(d);
+ private draw(frame:number){this.avatar.clear();for(const p of humanPixels(frame)){const x=(p.x-humanGrid/2)*1.5;this.avatar.fillStyle(parseInt(p.color.slice(1),16)).fillRect(this.facing===1?x:-x-p.w*1.5,(p.y-humanGrid)*1.5,p.w*1.5,p.h*1.5);}this.avatar.setPosition(this.pos.x,this.pos.y+8);}
+ update(time:number,delta:number){if(this.talking||this.battling)return;const n=nearby(this.pos);(document.getElementById('practice') as HTMLButtonElement).disabled=n?.id!=='frog';talk.disabled=!n;talk.textContent=n?'Nói chuyện: '+n.name+' (E)':'Đến gần NPC để nói chuyện';const down=(a:string,b:string,d:string)=>this.keys[a].isDown||this.keys[b].isDown||held.has(d);
  const dx=Number(down('D','RIGHT','right'))-Number(down('A','LEFT','left')),dy=Number(down('S','DOWN','down'))-Number(down('W','UP','up'));
  const next=move(this.pos,dx,dy,delta/1000),moving=next.x!==this.pos.x||next.y!==this.pos.y;this.pos=next;this.target.setPosition(next.x,next.y);
  const frame=moving?1+Math.floor(time/130)%6:0;const facing=dx<0?-1:dx>0?1:this.facing;
  if(frame!==this.frame||facing!==this.facing){this.frame=frame;this.facing=facing;this.draw(frame);}else this.avatar.setPosition(next.x,next.y+8);
  }
 }
-new Phaser.Game({type:Phaser.AUTO,parent:'world',width:800,height:480,pixelArt:true,antialias:false,backgroundColor:'#304c35',scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},scene:[World]});
+function startWorld(){document.getElementById('intro')!.hidden=true;document.getElementById('adventure')!.hidden=false;new Phaser.Game({type:Phaser.AUTO,parent:'world',width:800,height:480,pixelArt:true,antialias:false,backgroundColor:'#304c35',scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},scene:[World]});}
+let beat=0;const showBeat=()=>{const b=opening[beat];document.getElementById('intro-speaker')!.textContent=b.speaker;document.getElementById('intro-line')!.textContent=b.line;document.getElementById('intro-art')!.innerHTML=humanPortrait(b.speaker==='Nguyệt'||b.speaker==='Thư của Nguyệt');document.getElementById('intro-next')!.textContent=beat===opening.length-1?'Lên đường':'Tiếp tục';};document.getElementById('intro-next')!.onclick=()=>{if(++beat===opening.length)startWorld();else showBeat();};showBeat();
