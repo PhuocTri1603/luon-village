@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {blocked,move,spawn,obstacles,TILE,WIDTH,HEIGHT} from '../src/rpg/world';
+test('spawn and movement are valid',()=>{assert.equal(blocked(spawn.x,spawn.y),false);const p=move(spawn,0,-1,.1);assert.ok(p.y<spawn.y);assert.equal(blocked(p.x,p.y),false);});
+test('obstacles and boundaries are solid',()=>{for(const o of obstacles)assert.ok(blocked((o.x+.5)*TILE,(o.y+.5)*TILE));assert.ok(blocked(0,0));assert.ok(blocked(WIDTH*TILE,HEIGHT*TILE));let p={...spawn};for(let i=0;i<500;i++){p=move(p,0,-1,.1);assert.equal(blocked(p.x,p.y),false);}assert.ok(p.y>=10*TILE);});
+test('diagonal speed normalized and large delta clamped',()=>{const a=move(spawn,1,0,.05),b=move(spawn,1,-1,.05);assert.ok(Math.abs(Math.hypot(a.x-spawn.x,a.y-spawn.y)-Math.hypot(b.x-spawn.x,b.y-spawn.y))<1e-8);assert.deepEqual(move(spawn,0,-1,100),move(spawn,0,-1,.1));});

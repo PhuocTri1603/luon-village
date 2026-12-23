@@ -1,5 +1,5 @@
 # Làng Lươn — Thiên Hạ Kỳ Cuộc
-RPG Sprint 0 | 2026-12-23 | Draft for owner approval; no gameplay implementation authorized.
+RPG Sprint 0 | 2026-12-23 | Approved D0.1–D0.8 by owner on 2026-12-23. RPG Sprint 1 authorized.
 Baseline: 991059adab825fab32cb88b41db795cd4bba71d8 (Alpha 0.8 candidate; final acceptance not established). Preserve main and existing Pages.
 
 ## D0.1 Product vision
@@ -24,4 +24,7 @@ One village, small walkable map, three interactable NPCs, one quest, one strateg
 Sprint 0: owner approves D0.1–D0.8; docs committed; main unchanged; no code. Demo: full quest path, collision, dialogue choices, save/reload, retry, accessible controls, no secret action displayed early, payoff fixtures and deterministic tests, legacy regression including 600 matches, CI/build and desktop/mobile manual playtest. No claim of browser validation from CI alone.
 
 ## D0.8 Roadmap
-RPG 1 world/movement; 2 dialogue/quests; 3 encounter interface; 4 banquet prologue integration; 5 Cournot chapter; 6 progression/save; 7 puzzles/polish; 8 demo release. Each sprint needs acceptance before next. Scope changes recorded here. All decisions proposed, awaiting explicit owner approval. No Sprint 1 code yet.
+RPG 1 world/movement; 2 dialogue/quests; 3 encounter interface; 4 banquet prologue integration; 5 Cournot chapter; 6 progression/save; 7 puzzles/polish; 8 demo release. Each sprint needs acceptance before next. Scope changes recorded here. D0.1–D0.8 accepted; provisional content details remain subject to later sprint design. Sprint 1 implementation authorized.
+
+## Acceptance record
+Owner explicitly approved D0.1–D0.8 and authorized World & Movement. Preserve main and legacy game.
