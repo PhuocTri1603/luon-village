@@ -1,18 +1,26 @@
 import Phaser from 'phaser';
 import { pixels, GRID } from '../pixelArt';
 import { TILE,WIDTH,HEIGHT,spawn,obstacles,landmarks,move,type Point } from './world';
+import {npcs,nearby,initialQuest,objective,conversation} from './quests';
 const held=new Set<string>();
+const journal=document.getElementById('quest')!;
+const talk=document.getElementById('talk') as HTMLButtonElement;
+const dialog=document.getElementById('dialog')!;
+const speaker=document.getElementById('speaker')!;
+const line=document.getElementById('line')!;
+const accept=document.getElementById('accept') as HTMLButtonElement;
+const cancel=document.getElementById('cancel') as HTMLButtonElement;
 const clear=()=>held.clear();
 window.addEventListener('blur',clear);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();});
-for(const button of document.querySelectorAll<HTMLButtonElement>('[data-dir]')){
+for(const button of Array.from(document.querySelectorAll<HTMLButtonElement>('[data-dir]'))){
  const dir=button.dataset.dir!;
  button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);held.add(dir);});
  for(const event of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(event,()=>held.delete(dir));
 }
 class World extends Phaser.Scene{
  private pos:Point={...spawn};private avatar!:Phaser.GameObjects.Graphics;private target!:Phaser.GameObjects.Zone;
- private keys!:Record<string,Phaser.Input.Keyboard.Key>;private frame=-1;private facing=1;
+ private keys!:Record<string,Phaser.Input.Keyboard.Key>;private frame=-1;private facing=1;private quest=initialQuest();private talking=false;
  constructor(){super('world');}
  create(){
  const g=this.add.graphics();const rect=(x:number,y:number,w:number,h:number,c:number)=>g.fillStyle(c).fillRect(x,y,w,h);
@@ -33,10 +41,18 @@ class World extends Phaser.Scene{
  this.target=this.add.zone(this.pos.x,this.pos.y,1,1);this.avatar=this.add.graphics().setDepth(10);
  this.cameras.main.setBounds(0,0,WIDTH*TILE,HEIGHT*TILE);this.cameras.main.startFollow(this.target,true,.15,.15);
  this.keys=this.input.keyboard!.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT') as Record<string,Phaser.Input.Keyboard.Key>;
+ for(const n of npcs){const sprite=this.add.graphics().setDepth(9);for(const p of pixels(n.seat))sprite.fillStyle(parseInt(p.color.slice(1),16)).fillRect(n.x+(p.x-GRID/2)*.5,n.y+8+(p.y-GRID)*.5,p.w*.5,p.h*.5);this.add.text(n.x,n.y+13,n.name,{fontSize:'12px',color:'#fff0c7',backgroundColor:'#26382b'}).setOrigin(.5,0).setDepth(11);}
+ journal.textContent=objective(this.quest);
+ talk.onclick=()=>this.interact();
+ this.input.keyboard!.on('keydown-E',(event:KeyboardEvent)=>{if(!event.repeat)this.interact();});
  this.draw(0);
  }
+ private interact(){if(this.talking)return;const n=nearby(this.pos);if(!n)return;const c=conversation(this.quest,n.id);this.talking=true;held.clear();speaker.textContent=n.name;line.textContent=c.line;accept.textContent=c.choice;dialog.hidden=false;talk.disabled=true;accept.focus();
+ const close=()=>{this.talking=false;dialog.hidden=true;talk.disabled=false;held.clear();journal.textContent=objective(this.quest);talk.focus();};
+ accept.onclick=()=>{this.quest=c.next;close();};cancel.onclick=close;
+ }
  private draw(frame:number){this.avatar.clear();for(const p of pixels(0,frame?'walk':'idle',frame)){const x=(p.x-GRID/2)*.5;this.avatar.fillStyle(parseInt(p.color.slice(1),16)).fillRect(this.facing===1?x:-x-p.w*.5,(p.y-GRID)*.5,p.w*.5,p.h*.5);}this.avatar.setPosition(this.pos.x,this.pos.y+8);}
- update(time:number,delta:number){const down=(a:string,b:string,d:string)=>this.keys[a].isDown||this.keys[b].isDown||held.has(d);
+ update(time:number,delta:number){if(this.talking)return;const n=nearby(this.pos);talk.disabled=!n;talk.textContent=n?'Nói chuyện: '+n.name+' (E)':'Đến gần NPC để nói chuyện';const down=(a:string,b:string,d:string)=>this.keys[a].isDown||this.keys[b].isDown||held.has(d);
  const dx=Number(down('D','RIGHT','right'))-Number(down('A','LEFT','left')),dy=Number(down('S','DOWN','down'))-Number(down('W','UP','up'));
  const next=move(this.pos,dx,dy,delta/1000),moving=next.x!==this.pos.x||next.y!==this.pos.y;this.pos=next;this.target.setPosition(next.x,next.y);
  const frame=moving?1+Math.floor(time/130)%6:0;const facing=dx<0?-1:dx>0?1:this.facing;
